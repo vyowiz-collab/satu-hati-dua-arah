@@ -2,69 +2,102 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Satu Hati Dua Arah</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SATU HATI DUA ARAH - Studio Produksi</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #10111c;
-  color: white;
-  margin: 0;
-  text-align: center;
-}
-header {
-  padding: 25px;
-  color: #d9a7ff;
-  border-bottom: 1px solid #333;
-}
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 65px 25px;
-}
-h1 {
-  font-size: 38px;
-  color: #e7c5ff;
-}
-p {
-  color: #c5c5d2;
-  line-height: 1.8;
-}
-.card {
-  background: #202133;
-  padding: 30px;
-  border-radius: 18px;
-  margin-top: 35px;
-}
-button {
-  background: #a66cff;
-  color: white;
-  border: none;
-  padding: 14px 25px;
-  border-radius: 10px;
-  font-size: 16px;
-}
-footer {
-  padding: 30px;
-  color: #888;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#101323;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;background:#191b30;border-bottom:1px solid #45405c}
+header h2{color:#d9b7ff;margin:0}
+main{max-width:950px;margin:auto;padding:22px}
+h1{color:#e5ccff}
+p{color:#c5c5d2;line-height:1.6}
+.card{background:#20243a;border:1px solid #393c56;border-radius:16px;padding:18px;margin:18px 0}
+img{width:100%;border-radius:12px}
+textarea{width:100%;min-height:330px;background:#11182b;color:white;border:1px solid #555078;border-radius:10px;padding:13px;font:14px/1.6 Arial}
+button{background:#b58aff;color:#171126;border:0;border-radius:9px;padding:13px 17px;margin:9px 5px 0 0;font-weight:bold}
+.secondary{background:#343b58;color:white}
+.small{font-size:13px;color:#aeb2c8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.item{background:#151b2d;padding:13px;border-radius:10px}
+footer{text-align:center;padding:25px;color:#888}
+@media(max-width:600px){main{padding:14px}.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
 <h2>SATU HATI DUA ARAH</h2>
+<p>Studio Produksi Drama Sekolah</p>
 </header>
 <main>
-<h1>Satu Hati Dua Arah</h1>
-<p>Selamat datang di dunia cerita. Sebuah proyek drama yang menghadirkan kisah cinta, persahabatan, dan rahasia.</p>
-<div class="card">
-<h2>Drama Series</h2>
-<p>Nantikan perjalanan cerita dan episode-episode menarik selanjutnya.</p>
-<button>Segera Hadir</button>
+<h1>Studio Produksi Episode 2</h1>
+<p>Ruang pengelolaan karakter, prompt, dan footage drama remaja Indonesia.</p>
+
+<section class="card">
+<h2>Referensi Karakter</h2>
+<img src="https://raw.githubusercontent.com/vyowiz-collab/satu-hati-dua-arah/main/file_00000000c3f49211aba708370f34a4c5.png" alt="Referensi Satria, Alya, dan Dimas">
+<p class="small">Referensi identitas Satria Rafisky, Alya, dan Dimas dari Episode 1. Gunakan foto ini saat mengunggah referensi ke MUSE. Jangan tampilkan tulisan nama dan panah pada hasil video.</p>
+</section>
+
+<section class="card">
+<h2>Episode 2 / Kelas / Klip 1</h2>
+<p>Durasi target: 7 detik</p>
+<label for="prompt">Prompt MUSE</label>
+<textarea id="prompt">Create a 7-second cinematic live-action scene in a realistic Indonesian senior high school classroom.
+
+The classroom is naturally busy during a normal school morning. Several Indonesian high school students wear authentic white school uniforms with red-and-white flag patches. Students are sitting at their desks, some quietly chatting, one student is writing in a notebook, another is arranging books, and two classmates exchange a brief friendly smile.
+
+In the background, a teacher is preparing materials near the blackboard. Some students are paying attention while others are finishing their conversations.
+
+CAMERA: Begin with a wide establishing shot from the back corner of the classroom. Slowly perform a smooth cinematic dolly-in toward the middle rows, revealing natural student activities.
+
+VISUAL STYLE: High-quality Indonesian teen television drama, realistic human behavior, cinematic natural lighting, warm morning sunlight entering through classroom windows, subtle film grain, realistic skin texture, professional cinematography, shallow depth of field.
+
+MOVEMENT: Natural body movements, blinking, small gestures, realistic interactions, students moving independently. No frozen poses.
+
+AUDIO: Natural classroom ambience only, soft footsteps, pages turning, distant student chatter. No intelligible dialogue, no narration, no music.
+
+CONTINUITY: Maintain consistent Indonesian school uniforms and realistic school environment.
+
+AVOID: Static photography, slideshow effects, frozen characters, exaggerated acting, artificial facial expressions, distorted hands, changing uniforms, subtitles, text overlays, logos and watermarks.
+
+Use the uploaded character reference image as the exact identity reference for Satria Rafisky, Alya, and Dimas. Preserve their original facial features, hairstyles, and recognizable appearance. Match the character styling, costumes, and visual continuity of Episode 1. Do not redesign, replace, or reinterpret any character.</textarea>
+<button onclick="salinPrompt()">Salin Prompt</button>
+<button class="secondary" onclick="simpanPrompt()">Simpan Prompt</button>
+<p id="status" class="small"></p>
+<p class="small">Catatan: Website menyimpan dan mengelola prompt. Pembuatan video tetap dilakukan di MUSE saat kuota tersedia.</p>
+</section>
+
+<section class="card">
+<h2>Rencana Footage Tambahan</h2>
+<div class="grid">
+<div class="item"><b>Suasana kelas</b><p>42 detik</p></div>
+<div class="item"><b>Suasana koridor</b><p>40 detik</p></div>
+<div class="item"><b>Cliffhanger</b><p>8 detik</p></div>
 </div>
+<p>Total target footage tambahan: 90 detik.</p>
+<p>Draft episode yang sudah ada: 02:40.</p>
+</section>
 </main>
-<footer>
-© 2026 Satu Hati Dua Arah
-</footer>
+<footer>© 2026 SATU HATI DUA ARAH</footer>
+<script>
+function salinPrompt(){
+ const p=document.getElementById('prompt');
+ p.select();
+ if(navigator.clipboard){
+ navigator.clipboard.writeText(p.value).then(()=>document.getElementById('status').textContent='Prompt berhasil disalin.');
+ }else{
+ document.getElementById('status').textContent='Pilih teks lalu salin secara manual.';
+ }
+}
+function simpanPrompt(){
+ try{
+ localStorage.setItem('shda_prompt_klip1',document.getElementById('prompt').value);
+ document.getElementById('status').textContent='Prompt tersimpan di perangkat ini.';
+ }catch(e){
+ document.getElementById('status').textContent='Penyimpanan tidak tersedia di browser ini.';
+ }
+}
+</script>
 </body>
 </html>
