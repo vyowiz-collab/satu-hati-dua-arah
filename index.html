@@ -1,111 +1,529 @@
-<!doctype html>  <html lang="id">  
-<head>  
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">  
-<title>Satu Hati Dua Arah — Studio Produksi</title>  
-<style>  
-:root{color-scheme:dark;--bg:#101923;--panel:#1b2936;--mint:#8de0c5;--muted:#aebdca}  
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f7fa;font:15px system-ui,Arial,sans-serif}  
-header{padding:20px 16px;background:#142b2b;border-bottom:1px solid #31504c}header h1{font-size:22px;margin:0 0 5px}header p{margin:0;color:#c5d8d2;font-size:13px}  
-main{max-width:1000px;margin:auto;padding:14px;display:grid;gap:14px}.panel{background:var(--panel);border:1px solid #314252;border-radius:14px;padding:15px}h2{font-size:16px;margin:0 0 10px}  
-label{display:block;color:#dce6ed;font-size:13px;margin:10px 0 5px}input,textarea,select{width:100%;padding:11px;border-radius:9px;border:1px solid #526475;background:#101923;color:white;font:inherit}textarea{min-height:110px;resize:vertical}  
-button{border:0;border-radius:10px;padding:12px 14px;background:var(--mint);color:#10221e;font-weight:700;font-size:14px;cursor:pointer}button.secondary{background:#334657;color:white}  
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.preview-wrap{display:flex;justify-content:center;background:#0b1118;padding:12px;border-radius:12px}canvas{width:min(100%,300px);height:auto;aspect-ratio:9/16;background:#273b45;border-radius:8px}  
-.note{color:var(--muted);font-size:12px;line-height:1.55}.status{font-size:13px;color:var(--mint);min-height:20px;margin-top:8px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tag{display:inline-block;border:1px solid #527064;border-radius:20px;padding:4px 9px;color:#b8f0dc;font-size:12px;margin:2px}  
-@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding:10px}}  
-</style></head>  
-<body>  
-<header><h1>🎬 SATU HATI DUA ARAH</h1><p>Studio produksi serial drama remaja • klip vertikal 9:16</p></header>  
-<main>  
-<section class="panel">  
-<h2>1. Referensi karakter</h2>  
-<label for="ref">Unggah gambar referensi Satria, Alya, dan Dimas</label>  
-<input id="ref" type="file" accept="image/*">  
-<p class="note">Pakai poster referensi yang sama setiap kali membuat klip AI agar wajah, rambut, dan pakaian tetap konsisten.</p>  
-<div><span class="tag">Satria Rafisky</span><span class="tag">Alya</span><span class="tag">Dimas</span></div>  
-</section>  
-<section class="panel">  
-<h2>2. Episode 1 — Pertemuan yang Tidak Disengaja</h2>  
-<div class="grid">  
-<div><label>Durasi</label><input value="7 detik" readonly></div><div><label>Format</label><input value="Vertikal 9:16" readonly></div>  
-<div><label>Resolusi kanvas</label><input value="720 × 1280" readonly></div><div><label>Lokasi</label><input value="Ruang kelas SMA Indonesia" readonly></div>  
-</div>  
-<label for="scene">Pilih bagian adegan</label><select id="scene">  
-<option value="all">Klip 01 — Adegan lengkap (7 detik)</option><option value="dimas">Fokus Dimas dan Alya</option><option value="satria">Reaksi Satria</option>  
-</select>  
-<label for="dialogue">Dialog</label><textarea id="dialogue">Dimas: Buat kamu, Alya.  
-Alya: Makasih, Dim!</textarea>  
-<label for="prompt">Prompt video AI — siap salin</label><textarea id="prompt" spellcheck="false"></textarea>  
-<div class="actions"><button id="copy">Salin prompt</button><button class="secondary" id="restore">Pulihkan prompt</button></div>  
-<p class="note">Salin prompt ke layanan video AI yang mendukung unggah gambar referensi. Website ini menyiapkan prompt dan storyboard; gerakan tubuh serta sinkronisasi bibir AI dirender oleh layanan video AI.</p>  
-</section>  
-<section class="panel">  
-<h2>3. Storyboard vertikal</h2>  
-<div class="preview-wrap"><canvas id="stage" width="720" height="1280"></canvas></div>  
-<div class="actions"><button id="play">Putar pratinjau 7 detik</button><button class="secondary" id="export">Unduh storyboard WebM 7 detik</button></div>  
-<div class="status" id="status">Storyboard siap.</div>  
-<p class="note">Ekspor WebM ini adalah storyboard bergerak dengan efek kamera dan teks, bukan animasi AI penuh.</p>  
-</section>  
-<section class="panel">  
-<h2>4. Panduan kontinuitas</h2>  
-<ul class="note">  
-<li>Satria: karismatik, percaya diri, romantis, sedikit usil.</li>  
-<li>Alya: hangat, sederhana, cerdas, punya pendirian.</li>  
-<li>Dimas: perhatian, humoris, tulus, menyukai Alya diam-diam.</li>  
-<li>Pertahankan wajah, rambut, seragam, dan proporsi dari gambar referensi.</li>  
-<li>Setiap klip dibuat satu per satu; gunakan hasil klip sebelumnya sebagai referensi kontinuitas jika layanan AI mendukung.</li>  
-<li>Cerita, dialog, konflik, dan adegan Satu Hati Dua Arah harus original, bukan menyalin serial lain.</li>  
-</ul>  
-</section>  
-</main>  
-<script>  
-const $=id=>document.getElementById(id);  
-const master=`Create exactly 7 seconds of vertical 9:16 cinematic semi-realistic anime animation.  ORIGINAL STORY: Satu Hati Dua Arah, an original Indonesian high-school romance. Do not recreate any existing television series, scene, dialogue, plot, or copyrighted character design.
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Satu Hati Dua Arah — Studio Produksi</title>
 
-CHARACTER REFERENCE: Use the uploaded reference image as the identity guide for Satria Rafisky, Alya, and Dimas. Preserve their recognizable faces, hairstyles, age appearance, proportions, and school outfits. Never swap, merge, or redesign faces.
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#101923;
+  --panel:#1b2936;
+  --mint:#8de0c5;
+  --muted:#aebdca;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:#f5f7fa;
+  font:15px system-ui,Arial,sans-serif;
+}
+header {
+  padding:20px 16px;
+  background:#142b2b;
+  border-bottom:1px solid #31504c;
+}
+header h1 {font-size:22px;margin:0 0 5px}
+header p {margin:0;color:#c5d8d2;font-size:13px}
+main {
+  max-width:1000px;
+  margin:auto;
+  padding:14px;
+  display:grid;
+  gap:14px;
+}
+.panel {
+  background:var(--panel);
+  border:1px solid #314252;
+  border-radius:14px;
+  padding:15px;
+}
+h2 {font-size:16px;margin:0 0 10px}
+label {
+  display:block;
+  color:#dce6ed;
+  font-size:13px;
+  margin:10px 0 5px;
+}
+input,textarea,select {
+  width:100%;
+  padding:11px;
+  border-radius:9px;
+  border:1px solid #526475;
+  background:#101923;
+  color:white;
+  font:inherit;
+}
+textarea {min-height:110px;resize:vertical}
+button {
+  border:0;
+  border-radius:10px;
+  padding:12px 14px;
+  background:var(--mint);
+  color:#10221e;
+  font-weight:700;
+  font-size:14px;
+  cursor:pointer;
+}
+button.secondary {background:#334657;color:white}
+button:active {opacity:.75}
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.preview-wrap {
+  display:flex;
+  justify-content:center;
+  background:#0b1118;
+  padding:12px;
+  border-radius:12px;
+}
+canvas {
+  width:min(100%,300px);
+  height:auto;
+  aspect-ratio:9/16;
+  background:#273b45;
+  border-radius:8px;
+}
+.note {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.55;
+}
+.status {
+  font-size:13px;
+  color:var(--mint);
+  min-height:20px;
+  margin-top:8px;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.tag {
+  display:inline-block;
+  border:1px solid #527064;
+  border-radius:20px;
+  padding:4px 9px;
+  color:#b8f0dc;
+  font-size:12px;
+  margin:2px;
+}
+@media(max-width:650px) {
+  .grid {grid-template-columns:1fr}
+  main {padding:10px}
+}
+</style>
+</head>
 
-LOCATION: A believable Indonesian senior high school classroom in warm morning sunlight. Desks, notebooks, windows, blackboard, and subtle background students.
+<body>
 
+<header>
+<h1>🎬 SATU HATI DUA ARAH</h1>
+<p>Studio produksi serial drama remaja • Klip vertikal 9:16</p>
+</header>
+
+<main>
+
+<section class="panel">
+<h2>1. Referensi karakter</h2>
+
+<label for="ref">Unggah foto Satria, Alya, dan Dimas</label>
+<input id="ref" type="file" accept="image/*" multiple>
+
+<p class="note">
+Gunakan foto referensi karakter untuk menjaga konsistensi wajah,
+rambut, dan pakaian saat membuat video AI.
+</p>
+
+<div>
+<span class="tag">Satria Rafisky</span>
+<span class="tag">Alya</span>
+<span class="tag">Dimas</span>
+</div>
+
+<p id="photoStatus" class="status">Belum ada foto diunggah.</p>
+</section>
+
+<section class="panel">
+<h2>2. Episode 1 — Pertemuan yang Tidak Disengaja</h2>
+
+<div class="grid">
+<div>
+<label>Durasi</label>
+<input value="7 detik" readonly>
+</div>
+<div>
+<label>Format</label>
+<input value="Vertikal 9:16" readonly>
+</div>
+<div>
+<label>Resolusi kanvas</label>
+<input value="720 × 1280" readonly>
+</div>
+<div>
+<label>Lokasi</label>
+<input value="Ruang kelas SMA Indonesia" readonly>
+</div>
+</div>
+
+<label for="scene">Pilih bagian adegan</label>
+<select id="scene">
+<option value="all">Klip 01 — Adegan lengkap (7 detik)</option>
+<option value="dimas">Fokus Dimas dan Alya</option>
+<option value="satria">Fokus reaksi Satria</option>
+</select>
+
+<label for="dialogue">Dialog</label>
+<textarea id="dialogue">Dimas: Buat kamu, Alya.
+Alya: Makasih, Dim!</textarea>
+
+<label for="prompt">Prompt video AI — siap salin</label>
+<textarea id="prompt" spellcheck="false"></textarea>
+
+<div class="actions">
+<button id="copy">Salin prompt</button>
+<button class="secondary" id="restore">Pulihkan prompt</button>
+</div>
+
+<p class="note">
+Salin prompt ke layanan video AI yang mendukung unggah gambar referensi.
+Website ini menyiapkan prompt dan storyboard.
+Video AI penuh dibuat melalui layanan video AI.
+</p>
+</section>
+
+<section class="panel">
+<h2>3. Storyboard vertikal</h2>
+
+<div class="preview-wrap">
+<canvas id="stage" width="720" height="1280"></canvas>
+</div>
+
+<div class="actions">
+<button id="play">▶ Putar pratinjau 7 detik</button>
+<button class="secondary" id="export">⬇ Unduh storyboard WebM</button>
+</div>
+
+<div class="status" id="status">Storyboard siap.</div>
+
+<p class="note">
+Storyboard menggunakan foto, teks, dan efek gerakan kamera sederhana.
+Ini bukan hasil animasi AI penuh.
+</p>
+</section>
+
+<section class="panel">
+<h2>4. Panduan kontinuitas</h2>
+<ul class="note">
+<li>Satria: karismatik, percaya diri, romantis, sedikit usil.</li>
+<li>Alya: hangat, sederhana, cerdas, punya pendirian.</li>
+<li>Dimas: perhatian, humoris, tulus, menyukai Alya diam-diam.</li>
+<li>Pertahankan wajah, rambut, seragam, dan proporsi karakter.</li>
+<li>Gunakan hasil klip sebelumnya sebagai referensi kontinuitas.</li>
+<li>Cerita dan dialog harus tetap original.</li>
+</ul>
+</section>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const master = `Create exactly 7 seconds of vertical 9:16 cinematic semi-realistic anime animation.
+
+ORIGINAL STORY:
+Satu Hati Dua Arah, an original Indonesian high-school romance.
+Do not recreate any existing television series, scene, dialogue, plot, or copyrighted character design.
+
+CHARACTER REFERENCE:
+Use the uploaded reference images as identity guides for Satria Rafisky, Alya, and Dimas.
+Preserve recognizable faces, hairstyles, age appearance, proportions, and school outfits.
+Never swap, merge, or redesign faces.
+
+LOCATION:
+A believable Indonesian senior high school classroom in warm morning sunlight.
+Desks, notebooks, windows, blackboard, and subtle background students.
+
+CAMERA:
+Smooth medium-wide opening, gentle cinematic push-in toward Alya and Dimas, followed by a brief reaction shot of Satria.
+Natural body movement, blinking, and expressive but restrained acting.
+
+VISUAL STYLE:
+Polished semi-realistic anime, detailed faces, warm cinematic lighting, natural colors, fluid character animation, believable hands and body movement.
+
+AUDIO:
+Soft classroom ambience, footsteps, pages turning, clear natural Indonesian dialogue.
+No narrator.
+
+CONTINUITY:
+Keep all character identities, hairstyles, and outfits exactly consistent with the uploaded reference.
+
+AVOID:
+Slideshow, photomontage, frozen poses, camera-only motion, face morphing, distorted hands, extra fingers, duplicate characters, subtitles, logos, watermarks, outfit changes, and recreating any existing show's scenes.`;
+
+function makePrompt(scene) {
+  let action = "";
+
+  if (scene === "dimas") {
+    action = `
+ACTION TIMING:
+0–2 seconds: Alya reads beside the classroom window.
+2–5 seconds: Dimas approaches and places a drink on her desk.
+5–7 seconds: Alya smiles and replies. Dimas hides his happiness with a shy grin.`;
+  } else if (scene === "satria") {
+    action = `
+ACTION TIMING:
+0–2 seconds: Satria enters the classroom and notices Alya near the window.
+2–4 seconds: He slows down as he sees Alya and Dimas sharing a friendly moment.
+4–7 seconds: Close-up on Satria's thoughtful expression and subtle smile as he considers approaching.`;
+  } else {
+    action = `
 ACTION TIMING:
 0–2 seconds: Alya sits beside the classroom window, reading her notebook.
 2–4 seconds: Dimas approaches and gently places a drink on Alya's desk.
 4–6 seconds: Alya looks up and smiles. Dimas tries to act casual, hiding his shy affection.
-6–7 seconds: Cut to Satria at the classroom doorway, noticing their interaction with a subtle, curious smile.
+6–7 seconds: Cut to Satria at the classroom doorway, noticing their interaction with a subtle, curious smile.`;
+  }
 
-DIALOGUE in natural Indonesian, lip-sync if supported:
-Dimas: "Buat kamu, Alya."
-Alya: "Makasih, Dim!"
+  return master + "\n\n" + action +
+    "\n\nDIALOGUE in natural Indonesian, lip-sync if supported:\n" +
+    $("dialogue").value;
+}
 
-CAMERA: Smooth medium-wide opening, gentle cinematic push-in toward Alya and Dimas, then a brief reaction shot of Satria. Natural body movement, blinking, expressive but restrained acting.
+function updatePrompt() {
+  $("prompt").value = makePrompt($("scene").value);
+}
 
-VISUAL STYLE: Polished semi-realistic anime, detailed faces, warm cinematic lighting, natural colors, fluid character animation, believable hands and body movement.
+$("scene").addEventListener("change", updatePrompt);
+$("dialogue").addEventListener("input", updatePrompt);
 
-AUDIO: Soft classroom ambience, footsteps, pages turning, clear natural Indonesian dialogue. No narrator.
+$("restore").onclick = updatePrompt;
 
-CONTINUITY: Keep all character identities, hairstyles, and outfits exactly consistent with the uploaded reference.
-
-AVOID: slideshow, photomontage, frozen poses, camera-only motion, face morphing, distorted hands, extra fingers, duplicate characters, subtitles, logos, watermarks, outfit changes, and recreating any existing show's scenes.;   const prompts={   all:master,   dimas:master.replace(/ACTION TIMING:[\s\S]*?DIALOGUE in natural Indonesian, lip-sync if supported:/,ACTION TIMING:
-0–2 seconds: Alya reads beside the classroom window.
-2–5 seconds: Dimas approaches, places a drink on her desk, and says softly, "Buat kamu, Alya."
-5–7 seconds: Alya smiles and replies, "Makasih, Dim!" Dimas hides his happiness with a shy grin.
-
-DIALOGUE in natural Indonesian, lip-sync if supported:),   satria:master.replace(/ACTION TIMING:[\s\S]*?DIALOGUE in natural Indonesian, lip-sync if supported:/,ACTION TIMING:
-0–2 seconds: Satria enters the classroom and notices Alya near the window.
-2–4 seconds: He slows down as he sees Alya and Dimas sharing a friendly moment.
-4–7 seconds: Close-up on Satria's thoughtful expression and subtle smile as he considers approaching.
-
-DIALOGUE in natural Indonesian, lip-sync if supported:`)
+$("copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($("prompt").value);
+    $("status").textContent = "Prompt berhasil disalin!";
+  } catch (e) {
+    $("prompt").select();
+    $("status").textContent = "Pilih teks prompt lalu salin secara manual.";
+  }
 };
-$('prompt').value=prompts.all;
-$('scene').onchange=()=>{$('prompt').value=prompts[$('scene').value]};
-$('restore').onclick=()=>{$('prompt').value=prompts[$('scene').value]};
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);$('status').textContent='Prompt berhasil disalin.'}catch(e){$('prompt').select();$('status').textContent='Prompt dipilih. Salin secara manual.'}};
-const c=$('stage'),x=c.getContext('2d');let photo=null;
-$('ref').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{photo=im;URL.revokeObjectURL(u);draw(0);$('status').textContent='Foto referensi dimuat untuk storyboard.'};im.src=u};
-function draw(t){const w=720,h=1280;x.clearRect(0,0,w,h);const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#244552');g.addColorStop(1,'#101923');x.fillStyle=g;x.fillRect(0,0,w,h);
-if(photo){const s=Math.max(w/photo.width,h/photo.height)(1.02+.05Math.sin(t));const iw=photo.widths,ih=photo.heights;x.drawImage(photo,(w-iw)/2+Math.sin(t*.5)*10,(h-ih)/2,iw,ih)}
-const shade=x.createLinearGradient(0,650,0,h);shade.addColorStop(0,'rgba(5,12,18,0)');shade.addColorStop(1,'rgba(5,12,18,.92)');x.fillStyle=shade;x.fillRect(0,0,w,h);
-x.fillStyle='#a7efd5';x.font='bold 27px system-ui';x.fillText('SATU HATI DUA ARAH',38,70);x.fillStyle='white';x.font='bold 42px system-ui';x.fillText('EPISODE 1 · KLIP 01',38,130);x.font='bold 34px system-ui';x.fillText('Pertemuan yang Tidak Disengaja',38,1090);x.font='25px system-ui';x.fillText('Dimas: Buat kamu, Alya.',38,1160);x.fillText('Alya: Makasih, Dim!',38,1205)}
+
+let photos = [];
+let photo = null;
+let photoURL = [];
+
+$("ref").onchange = e => {
+  photoURL.forEach(url => URL.revokeObjectURL(url));
+  photoURL = [];
+  photos = [];
+
+  const files = Array.from(e.target.files || [])
+    .filter(file => file.type.startsWith("image/"));
+
+  if (!files.length) return;
+
+  let loaded = 0;
+
+  files.forEach(file => {
+    const url = URL.createObjectURL(file);
+    photoURL.push(url);
+
+    const img = new Image();
+
+    img.onload = () => {
+      photos.push(img);
+      loaded++;
+
+      if (loaded === files.length) {
+        photo = photos[0];
+        draw(0);
+        $("photoStatus").textContent =
+          files.length + " foto referensi berhasil dimuat.";
+        $("status").textContent = "Foto referensi siap.";
+      }
+    };
+
+    img.onerror = () => {
+      loaded++;
+      if (loaded === files.length) {
+        $("photoStatus").textContent =
+          "Beberapa foto tidak dapat dibaca.";
+      }
+    };
+
+    img.src = url;
+  });
+};
+
+const canvas = $("stage");
+const x = canvas.getContext("2d");
+
+function draw(t) {
+  const w = canvas.width;
+  const h = canvas.height;
+
+  x.clearRect(0, 0, w, h);
+
+  const bg = x.createLinearGradient(0, 0, w, h);
+  bg.addColorStop(0, "#244552");
+  bg.addColorStop(1, "#101923");
+
+  x.fillStyle = bg;
+  x.fillRect(0, 0, w, h);
+
+  if (photo) {
+    const scale = Math.max(
+      w / photo.width,
+      h / photo.height
+    ) * (1.02 + 0.05 * Math.sin(t));
+
+    const iw = photo.width * scale;
+    const ih = photo.height * scale;
+
+    const px = (w - iw) / 2 + Math.sin(t * 0.5) * 10;
+    const py = (h - ih) / 2;
+
+    x.drawImage(photo, px, py, iw, ih);
+  } else {
+    x.fillStyle = "#d5e8e0";
+    x.font = "bold 34px system-ui";
+    x.textAlign = "center";
+    x.fillText("UNGGAH FOTO KARAKTER", w / 2, 620);
+    x.textAlign = "left";
+  }
+
+  const shade = x.createLinearGradient(0, 650, 0, h);
+  shade.addColorStop(0, "rgba(5,12,18,0)");
+  shade.addColorStop(1, "rgba(5,12,18,.92)");
+
+  x.fillStyle = shade;
+  x.fillRect(0, 0, w, h);
+
+  x.fillStyle = "#a7efd5";
+  x.font = "bold 27px system-ui";
+  x.fillText("SATU HATI DUA ARAH", 38, 70);
+
+  x.fillStyle = "white";
+  x.font = "bold 42px system-ui";
+  x.fillText("EPISODE 1 · KLIP 01", 38, 130);
+
+  x.font = "bold 34px system-ui";
+  x.fillText("Pertemuan yang Tidak Disengaja", 38, 1090);
+
+  x.font = "25px system-ui";
+  x.fillText("Dimas: Buat kamu, Alya.", 38, 1160);
+  x.fillText("Alya: Makasih, Dim!", 38, 1205);
+
+  x.fillStyle = "#a7efd5";
+  x.font = "20px system-ui";
+  x.fillText("DURASI 7 DETIK · VERTIKAL 9:16", 38, 1245);
+}
+
 draw(0);
-$('play').onclick=()=>{const start=performance.now();function f(now){const t=(now-start)/1000;draw(t);if(t<7)requestAnimationFrame(f);else $('status').textContent='Pratinjau 7 detik selesai.'}requestAnimationFrame(f);$('status').textContent='Memutar storyboard…'};
-$('export').onclick=()=>{if(!c.captureStream||!window.MediaRecorder){$('status').textContent='Browser tidak mendukung ekspor WebM.';return}const type=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(v=>MediaRecorder.isTypeSupported(v));if(!type){$('status').textContent='Format WebM tidak didukung.';return}const rec=new MediaRecorder(c.captureStream(30),{mimeType:type}),parts=[];rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};rec.onstop=()=>{const u=URL.createObjectURL(new Blob(parts,{type})),a=document.createElement('a');a.href=u;a.download='shda-episode-01-klip-01-storyboard.webm';a.click();URL.revokeObjectURL(u);$('status').textContent='Storyboard WebM berhasil diunduh.'};rec.start();const start=performance.now();function f(now){const t=(now-start)/1000;draw(t);if(t<7)requestAnimationFrame(f);else rec.stop()}requestAnimationFrame(f);$('status').textContent='Mengekspor storyboard 7 detik…'};
-</script></body></html>
+
+let playing = false;
+
+$("play").onclick = () => {
+  if (playing) return;
+
+  playing = true;
+  const start = performance.now();
+
+  $("status").textContent = "Memutar storyboard...";
+
+  function frame(now) {
+    const t = (now - start) / 1000;
+
+    draw(t);
+
+    if (t < 7) {
+      requestAnimationFrame(frame);
+    } else {
+      playing = false;
+      draw(0);
+      $("status").textContent = "Pratinjau 7 detik selesai.";
+    }
+  }
+
+  requestAnimationFrame(frame);
+};
+
+$("export").onclick = () => {
+  if (!canvas.captureStream || !window.MediaRecorder) {
+    $("status").textContent =
+      "Browser tidak mendukung ekspor WebM.";
+    return;
+  }
+
+  const type = [
+    "video/webm;codecs=vp9",
+    "video/webm;codecs=vp8",
+    "video/webm"
+  ].find(v => MediaRecorder.isTypeSupported(v));
+
+  if (!type) {
+    $("status").textContent = "Format WebM tidak didukung.";
+    return;
+  }
+
+  const stream = canvas.captureStream(30);
+  const recorder = new MediaRecorder(stream, {
+    mimeType: type
+  });
+
+  const parts = [];
+
+  recorder.ondataavailable = e => {
+    if (e.data.size) parts.push(e.data);
+  };
+
+  recorder.onstop = () => {
+    const blob = new Blob(parts, { type });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "satu-hati-dua-arah-episode-01.webm";
+    a.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+    stream.getTracks().forEach(track => track.stop());
+
+    $("status").textContent = "Storyboard WebM berhasil diunduh!";
+  };
+
+  recorder.start();
+
+  const start = performance.now();
+
+  $("status").textContent = "Mengekspor storyboard 7 detik...";
+
+  function frame(now) {
+    const t = (now - start) / 1000;
+
+    draw(t);
+
+    if (t < 7) {
+      requestAnimationFrame(frame);
+    } else {
+      recorder.stop();
+      draw(0);
+    }
+  }
+
+  requestAnimationFrame(frame);
+};
+
+updatePrompt();
+</script>
+
+</body>
+</html>
