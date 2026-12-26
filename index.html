@@ -34,7 +34,7 @@ canvas{width:min(100%,300px);height:auto;aspect-ratio:9/16;background:#273b45;bo
 
 <header>
 <h1>🎬 SATU HATI DUA ARAH</h1>
-<p>Studio produksi serial drama remaja • Klip vertikal 9:16</p>
+<p>Studio drama manusia realistis • Serial vertikal 9:16</p>
 </header>
 
 <main>
@@ -113,10 +113,10 @@ Satria: Sepertinya aku datang di waktu yang kurang tepat.</textarea>
 <section class="panel">
 <h2>4. Panduan kontinuitas</h2>
 <ul class="note">
-<li>Satria: karismatik, percaya diri, romantis, sedikit usil.</li>
-<li>Alya: hangat, sederhana, cerdas, punya pendirian.</li>
-<li>Dimas: perhatian, humoris, tulus, menyukai Alya diam-diam.</li>
-<li>Pertahankan wajah, rambut, seragam, dan proporsi karakter.</li>
+<li>Satria Rafisky: cuek, tenang, fokus belajar, peduli pada teman sekelas. Pada awal cerita ia menganggap perhatiannya kepada Alya hanya perhatian teman biasa; belum menyadari perasaan cinta.</li>
+<li>Alya: hangat, sederhana, cerdas, punya pendirian. Ia diam-diam menyukai Satria, tetapi tidak memaksakan perasaannya.</li>
+<li>Dimas: berambut hitam ikal/bergelombang yang menjadi ciri khas, ramah, perhatian, tulus, dan menyukai Alya.</li>
+<li>KUNCI PEMERAN: Satria Rafisky hanya memakai foto referensi Satria; Alya hanya memakai foto referensi Alya; Dimas hanya memakai foto referensi Dimas. Tidak boleh ada penggantian wajah atau pemeran. Pertahankan wajah, rambut, seragam, dan proporsi karakter.</li>
 <li>Gunakan hasil klip sebelumnya sebagai referensi kontinuitas.</li>
 <li>Cerita dan dialog harus tetap original.</li>
 </ul>
@@ -128,7 +128,7 @@ Satria: Sepertinya aku datang di waktu yang kurang tepat.</textarea>
 const $=id=>document.getElementById(id);
 const DURATION=60;
 
-const master=`Create exactly 60 seconds of vertical 9:16 cinematic semi-realistic anime animation.
+const master=`Create a 60-second vertical 9:16 photorealistic live-action Indonesian high-school drama scene with realistic human actors.
 
 ORIGINAL STORY:
 Satu Hati Dua Arah, an original Indonesian high-school romance.
@@ -144,7 +144,7 @@ A believable Indonesian senior high school classroom in warm morning sunlight.
 Desks, notebooks, windows, blackboard, and subtle background students.
 
 VISUAL STYLE:
-Polished semi-realistic anime, detailed faces, warm cinematic lighting, natural colors, fluid character animation, believable hands and body movement.
+Photorealistic live-action Indonesian teen drama, real human appearance, natural skin texture and facial anatomy, realistic eyes, believable hands and body proportions, subtle authentic acting, natural body movement, cinematic Indonesian television drama cinematography, warm practical lighting, shallow depth of field, realistic school environment. This must look filmed with real human actors, not animation.
 
 CAMERA:
 Use varied medium shots, close-ups, reaction shots, and smooth cinematic camera movements.
@@ -189,7 +189,9 @@ ACTION TIMING — 60 SECONDS:
 };
 
 function makePrompt(scene){
-return master+"\n\n"+timelines[scene]+"\n\nDIALOGUE IN NATURAL INDONESIAN:\n"+$("dialogue").value;
+return master+"\n\n"+timelines[scene]+"\n\nROMANCE AND CHARACTER CONTINUITY: In this opening episode, Alya quietly likes Satria. Satria is caring toward Alya but believes it is ordinary friendship; he does not yet have clear romantic feelings. Dimas begins approaching Alya sincerely. Do not portray Satria as jealous yet. His loneliness and jealousy develop later only after Alya accepts Dimas's introduction and interacts less often with Satria. Keep the romance gentle, gradual, and believable.
+
+DIALOGUE IN NATURAL INDONESIAN:\n"+$("dialogue").value;
 }
 
 function updatePrompt(){
