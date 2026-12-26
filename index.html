@@ -41,15 +41,13 @@ canvas{width:min(100%,300px);height:auto;aspect-ratio:9/16;background:#273b45;bo
 
 <section class="panel">
 <h2>1. Referensi karakter</h2>
-<label for="ref">Unggah foto Satria, Alya, dan Dimas</label>
-<input id="ref" type="file" accept="image/*" multiple>
-<p class="note">Foto referensi digunakan untuk membantu menjaga konsistensi karakter.</p>
-<div>
-<span class="tag">Satria Rafisky</span>
-<span class="tag">Alya</span>
-<span class="tag">Dimas</span>
+<p class="note">Foto master dimuat langsung dari repositori proyek. Kamu tidak perlu memilih ulang dari galeri.</p>
+<div class="grid">
+<div><strong>Satria Rafisky</strong><img id="refSatria" alt="Referensi Satria" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:9px;background:#101923"><p class="note">Rambut hitam pendek, kumis tipis, seragam putih OSIS.</p></div>
+<div><strong>Alya</strong><img id="refAlya" alt="Referensi Alya" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:9px;background:#101923"><p class="note">Rambut hitam panjang diikat, poni tipis, seragam putih dan dasi abu-abu.</p></div>
+<div><strong>Dimas</strong><img id="refDimas" alt="Referensi Dimas" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:9px;background:#101923"><p class="note">Rambut hitam ikal/bergelombang, seragam putih OSIS.</p></div>
 </div>
-<p id="photoStatus" class="status">Belum ada foto diunggah.</p>
+<p id="photoStatus" class="status">Memuat foto karakter dari GitHub…</p>
 </section>
 
 <section class="panel">
@@ -135,7 +133,7 @@ Satu Hati Dua Arah, an original Indonesian high-school romance.
 Do not recreate any existing television series, scene, dialogue, plot, or copyrighted character design.
 
 CHARACTER REFERENCE:
-Use uploaded reference images as identity guides for Satria Rafisky, Alya, and Dimas.
+Use the three fixed master reference images shown in the Studio: Satria Rafisky is the short-haired student with a thin moustache; Alya is the girl with tied-back long hair and a grey tie; Dimas is the student with thick wavy black hair. Match each identity only to its own reference image.
 Preserve recognizable faces, hairstyles, age appearance, proportions, and school outfits.
 Never swap, merge, or redesign faces.
 
@@ -212,37 +210,37 @@ $("status").textContent="Pilih teks prompt lalu salin secara manual.";
 }
 };
 
-let photos=[],photo=null,photoURLs=[];
+const MASTER_PHOTOS=[
+{key:"satria",url:"https://raw.githubusercontent.com/vyowiz-collab/satu-hati-dua-arah/main/referensi-karakter/1798266606810.jpg",element:"refSatria"},
+{key:"alya",url:"https://raw.githubusercontent.com/vyowiz-collab/satu-hati-dua-arah/main/referensi-karakter/1798266614904.jpg",element:"refAlya"},
+{key:"dimas",url:"https://raw.githubusercontent.com/vyowiz-collab/satu-hati-dua-arah/main/referensi-karakter/1798266622104.jpg",element:"refDimas"}
+];
+let photos=[],photo=null;
 
-$("ref").onchange=e=>{
-photoURLs.forEach(url=>URL.revokeObjectURL(url));
-photoURLs=[];
-photos=[];
-const files=Array.from(e.target.files||[]).filter(f=>f.type.startsWith("image/"));
-if(!files.length)return;
-
-let loaded=0;
-files.forEach(file=>{
-const url=URL.createObjectURL(file);
-photoURLs.push(url);
+function loadMasterPhotos(){
+let loaded=0,failed=0;
+MASTER_PHOTOS.forEach((item,index)=>{
 const im=new Image();
 im.onload=()=>{
-photos.push(im);
+photos[index]=im;
+$(item.element).src=item.url;
+if(index===0){photo=im;draw(0);}
 loaded++;
-if(loaded===files.length){
-photo=photos[0];
-draw(0);
-$("photoStatus").textContent=photos.length+" foto berhasil dimuat.";
-$("status").textContent="Foto referensi siap.";
+if(loaded+failed===MASTER_PHOTOS.length){
+$("photoStatus").textContent=failed===0?"3 foto master berhasil dimuat dari GitHub.":"Foto dimuat: "+loaded+" dari 3. Periksa koneksi internet.";
+$("status").textContent=loaded===3?"Foto referensi resmi siap.":"Sebagian foto referensi belum termuat.";
 }
 };
 im.onerror=()=>{
-loaded++;
-if(loaded===files.length)$("photoStatus").textContent="Sebagian foto gagal dibaca.";
+failed++;
+if(loaded+failed===MASTER_PHOTOS.length){
+$("photoStatus").textContent="Foto dimuat: "+loaded+" dari 3. Periksa koneksi internet.";
+}
 };
-im.src=url;
+im.src=item.url;
 });
-};
+}
+loadMasterPhotos();
 
 const canvas=$("stage");
 const ctx=canvas.getContext("2d");
