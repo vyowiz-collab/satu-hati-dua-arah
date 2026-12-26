@@ -52,7 +52,7 @@ canvas{width:min(100%,270px);height:auto;aspect-ratio:9/16;background:#273b45;bo
 </div>
 <label for="scene">Pilih klip yang akan dibuat</label>
 <select id="scene">
-<option value="0">Klip 1 — Suasana kelas (0–7 detik)</option>
+<option value="0">Klip 1 — Alya tiba di halaman sekolah (0–7 detik)</option>
 <option value="1">Klip 2 — Alya membaca (7–14 detik)</option>
 <option value="2">Klip 3 — Dimas datang (14–21 detik)</option>
 <option value="3">Klip 4 — Dimas mendekat (21–28 detik)</option>
@@ -62,9 +62,7 @@ canvas{width:min(100%,270px);height:auto;aspect-ratio:9/16;background:#273b45;bo
 <option value="7">Klip 8 — Satria menghampiri (52–60 detik)</option>
 </select>
 <label for="dialogue">Dialog untuk klip ini (ubah bila perlu)</label>
-<textarea id="dialogue">Dimas: Buat kamu, Alya.
-Alya: Makasih, Dim!
-Satria: Sepertinya aku datang di waktu yang kurang tepat.</textarea>
+<textarea id="dialogue" placeholder="Belum ada dialog untuk klip ini."></textarea>
 <label for="prompt">Prompt video AI siap salin</label>
 <textarea id="prompt" spellcheck="false" readonly></textarea>
 <div class="actions"><button id="copy">Salin prompt klip</button><button class="secondary" id="download">Unduh prompt .txt</button></div>
@@ -95,7 +93,7 @@ Satria: Sepertinya aku datang di waktu yang kurang tepat.</textarea>
 <script>
 const $=id=>document.getElementById(id);
 const scenes=[
-{title:"Suasana kelas",action:"Establishing shot ruang kelas SMA Indonesia pada pagi hari. Cahaya matahari masuk melalui jendela, siswa bergerak alami di latar, kamera bergerak perlahan memperkenalkan suasana.",cast:"Alya tampak di dekat jendela."},
+{title:"Alya tiba di halaman sekolah",location:"halaman sekolah menengah atas di Indonesia pada pagi hari",action:"Alya datang sendirian sambil membawa tas sekolah. Ia berjalan melewati gerbang menuju halaman sekolah. Cahaya matahari pagi yang hangat menyinari pepohonan dan gedung sekolah. Rambut dan pakaian bergerak lembut tertiup angin. Alya melihat suasana sekolah dengan ekspresi tenang dan sedikit penasaran. Kamera mengikuti langkah Alya dengan gerakan sinematik yang halus.",cast:"Hanya Alya yang terlihat; jangan tampilkan Satria atau Dimas dalam klip ini."},
 {title:"Alya membaca",action:"Medium shot Alya duduk dekat jendela sambil membaca buku catatan. Ia membalik halaman, berkedip, lalu mengangkat pandangan dengan ekspresi tenang. Gerakan tangan dan tubuh alami.",cast:"Alya menjadi fokus utama."},
 {title:"Dimas datang",action:"Dimas masuk ke ruang kelas sambil membawa minuman. Ia melihat Alya, tersenyum kecil, lalu berjalan ke arahnya. Gerakan berjalan dan ekspresi wajah terlihat jelas.",cast:"Dimas dan Alya."},
 {title:"Dimas mendekat",action:"Dimas berhenti di samping meja Alya. Ia sedikit membungkuk dengan sikap ramah, mengangkat minuman, lalu menunggu respons Alya. Alya menoleh kepadanya.",cast:"Dimas dan Alya."},
@@ -110,7 +108,7 @@ VISUAL STYLE: polished semi-realistic anime, detailed expressive faces, warm mor
 
 CHARACTER IDENTITY: use the uploaded reference images for Satria Rafisky, Alya, and Dimas when the character appears. Keep each face, hairstyle, age appearance, body proportions, and school uniform consistent. Never merge or swap identities.
 
-LOCATION: believable Indonesian senior high school classroom, desks, notebooks, windows, blackboard, soft classroom ambience.
+LOCATION: `+s.location+`. Keep the setting consistent throughout this clip.
 
 MOTION: show visible character body movement, natural gestures, blinking, facial expressions, and interaction. Use a cinematic medium shot or close-up as appropriate. The scene must not look like a still photo with only camera zoom.
 
@@ -121,7 +119,7 @@ AVOID: slideshow, frozen poses, camera-only motion, face morphing, distorted han
 STORY CLIP: `;
 function makePrompt(){
 const s=scenes[Number($("scene").value)];
-return base+s.title+". "+s.action+" "+s.cast+"\n\nDIALOGUE (Indonesian):\n"+$("dialogue").value+"\n\nCONTINUITY: this is one shot from the same episode. Preserve character appearance and classroom layout.";
+return base+s.title+". "+s.action+" "+s.cast+"\n\nDIALOGUE (Indonesian):\n"+($("dialogue").value.trim() || "No spoken dialogue in this clip. Use natural school ambience only.")+"\n\nCONTINUITY: this is one shot from the same episode. Preserve Alya’s reference appearance, school uniform, and the morning schoolyard setting.";
 }
 function refresh(){ $("prompt").value=makePrompt(); $("promptStatus").textContent="Prompt untuk "+scenes[Number($("scene").value)].title+" siap disalin."; draw(0); }
 $("scene").addEventListener("change",refresh);
@@ -129,11 +127,11 @@ $("dialogue").addEventListener("input",refresh);
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("prompt").value);$("promptStatus").textContent="Prompt berhasil disalin. Tempelkan ke layanan video AI."; }catch(e){$("prompt").focus();$("prompt").select();$("promptStatus").textContent="Pilih teks prompt, lalu gunakan Salin dari menu HP."; }};
 $("download").onclick=()=>{const blob=new Blob([$("prompt").value],{type:"text/plain;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="prompt-klip-"+(Number($("scene").value)+1)+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);};
 let imgs={},urls={};
-["satria","alya","dimas"].forEach(id=>{$(id).addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(urls[id])URL.revokeObjectURL(urls[id]);urls[id]=URL.createObjectURL(f);const im=new Image();im.onload=()=>{imgs[id]=im;$(id+"Preview").src=urls[id];$("photoStatus").textContent="Foto referensi dipilih: "+Object.keys(imgs).length+" dari 3 karakter.";draw(0);};im.src=urls[id];});});
+["satria","alya","dimas"].forEach(id=>{$(id).addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(urls[id])URL.revokeObjectURL(urls[id]);urls[id]=URL.createObjectURL(f);const im=new Image();im.onload=()=>{imgs[id]=im;$(id+"Preview").src=urls[id];$("photoStatus").textContent="Foto referensi dipilih: "+["satria","alya","dimas"].filter(k=>!!imgs[k]).length+" dari 3 karakter.";draw(0);};im.src=urls[id];});});
 const canvas=$("stage"),ctx=canvas.getContext("2d");
 function draw(t){const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,"#244552");g.addColorStop(1,"#101923");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
 const s=scenes[Number($("scene").value)];const key=Number($("scene").value)>=6?"satria":Number($("scene").value)>=2?"dimas":"alya";const im=imgs[key]||imgs.alya||imgs.dimas||imgs.satria;
-if(im){const scale=Math.max(w/im.width,h/im.height)*1.03;const iw=im.width*scale,ih=im.height*scale;ctx.drawImage(im,(w-iw)/2+Math.sin(t/4)*12,(h-ih)/2,iw,ih);}else{ctx.fillStyle="#d5e8e0";ctx.font="bold 34px system-ui";ctx.textAlign="center";ctx.fillText("PILIH FOTO KARAKTER",w/2,610);ctx.textAlign="left";}
+if(im){const scale=Math.max(w/im.width,h/im.height)*1.03;const iw=im.width*scale,ih=im.height*scale;ctx.drawImage(im,(w-iw)/2+Math.sin(t/4)*12,(h-ih)/2,iw,ih);}else{ctx.fillStyle="#d5e8e0";ctx.font="bold 34px system-ui";ctx.textAlign="center";ctx.fillText("REFERENSI ALYA",w/2,610);ctx.textAlign="left";}
 const shade=ctx.createLinearGradient(0,700,0,h);shade.addColorStop(0,"rgba(5,12,18,0)");shade.addColorStop(1,"rgba(5,12,18,.94)");ctx.fillStyle=shade;ctx.fillRect(0,0,w,h);
 ctx.fillStyle="#a7efd5";ctx.font="bold 28px system-ui";ctx.fillText("SATU HATI DUA ARAH",36,70);ctx.fillStyle="white";ctx.font="bold 40px system-ui";ctx.fillText("EPISODE 1 · KLIP "+(Number($("scene").value)+1),36,132);
 ctx.font="bold 35px system-ui";wrapText(s.title,36,1080,640,48);ctx.font="24px system-ui";ctx.fillStyle="#c8d8df";ctx.fillText("STORYBOARD · "+Math.floor(t)+" detik",36,1220);}
