@@ -56,7 +56,7 @@ canvas{width:min(100%,300px);height:auto;aspect-ratio:9/16;background:#273b45;bo
 <div class="grid">
 <div>
 <label>Durasi video</label>
-<input value="60 detik" readonly>
+<input value="8 detik" readonly>
 </div>
 <div>
 <label>Format</label>
@@ -68,15 +68,15 @@ canvas{width:min(100%,300px);height:auto;aspect-ratio:9/16;background:#273b45;bo
 </div>
 <div>
 <label>Lokasi</label>
-<input value="Ruang kelas SMA Indonesia" readonly>
+<input value="Gerbang dan halaman sekolah SMA Indonesia" readonly>
 </div>
 </div>
 
 <label for="scene">Pilih bagian adegan</label>
 <select id="scene">
-<option value="all">Klip 01 — Cerita lengkap (60 detik)</option>
-<option value="dimas">Fokus Dimas dan Alya</option>
-<option value="satria">Fokus reaksi Satria</option>
+<option value="all">Klip 1 — Alya tiba di halaman sekolah (8 detik)</option>
+<option value="dimas">Klip 1 — Alya tiba di halaman sekolah</option>
+<option value="satria">Klip 1 — Alya tiba di halaman sekolah</option>
 </select>
 
 <label for="dialogue">Dialog</label>
@@ -126,7 +126,7 @@ Satria: Sepertinya aku datang di waktu yang kurang tepat.</textarea>
 const $=id=>document.getElementById(id);
 const DURATION=60;
 
-const master=`Create a 60-second vertical 9:16 photorealistic live-action Indonesian high-school drama scene with realistic human actors.
+const master=`Create one 8-second vertical 9:16 photorealistic live-action Indonesian high-school drama video clip with realistic human actors.
 
 ORIGINAL STORY:
 Satu Hati Dua Arah, an original Indonesian high-school romance.
@@ -138,8 +138,7 @@ Preserve recognizable faces, hairstyles, age appearance, proportions, and school
 Never swap, merge, or redesign faces.
 
 LOCATION:
-A believable Indonesian senior high school classroom in warm morning sunlight.
-Desks, notebooks, windows, blackboard, and subtle background students.
+The entrance gate and schoolyard of a believable Indonesian senior high school in warm morning sunlight. Trees and school building.
 
 VISUAL STYLE:
 Photorealistic live-action Indonesian teen drama, real human appearance, natural skin texture and facial anatomy, realistic eyes, believable hands and body proportions, subtle authentic acting, natural body movement, cinematic Indonesian television drama cinematography, warm practical lighting, shallow depth of field, realistic school environment. This must look filmed with real human actors, not animation.
@@ -148,8 +147,7 @@ CAMERA:
 Use varied medium shots, close-ups, reaction shots, and smooth cinematic camera movements.
 
 AUDIO:
-Soft classroom ambience, footsteps, pages turning, clear natural Indonesian dialogue.
-No narrator.
+Natural schoolyard ambience only: soft birds, distant students, and footsteps. No spoken dialogue. No narrator.
 
 CONTINUITY:
 Keep character identities, hairstyles, and outfits consistent throughout the entire video.
@@ -159,37 +157,17 @@ Slideshow, photomontage, frozen poses, camera-only motion, face morphing, distor
 
 const timelines={
 all:`
-ACTION TIMING — 60 SECONDS:
-0–8 seconds: Establish the Indonesian classroom in warm morning light. Alya sits near the window reading her notebook.
-8–16 seconds: Dimas enters carrying a drink. He notices Alya and approaches her desk.
-16–24 seconds: Dimas gently places the drink on Alya's desk and smiles.
-24–32 seconds: Alya looks up, surprised and happy. They exchange a friendly conversation.
-32–40 seconds: Dimas tries to hide his feelings. Alya smiles and thanks him.
-40–48 seconds: Satria appears at the classroom doorway and notices them together.
-48–55 seconds: Close-up on Satria as his expression changes from surprise to thoughtful curiosity.
-55–60 seconds: Satria takes a breath and walks toward them. End on a cinematic shot.`,
-dimas:`
-ACTION TIMING — 60 SECONDS:
-0–10 seconds: Alya reads her notebook beside the classroom window.
-10–20 seconds: Dimas enters and notices Alya.
-20–30 seconds: Dimas approaches her desk with a drink.
-30–40 seconds: Dimas gives Alya the drink. She smiles warmly.
-40–50 seconds: They exchange natural Indonesian dialogue and share a friendly moment.
-50–60 seconds: Dimas looks away shyly while Alya returns to her notebook.`,
-satria:`
-ACTION TIMING — 60 SECONDS:
-0–10 seconds: Satria walks through the school corridor toward the classroom.
-10–20 seconds: He enters and notices Alya and Dimas talking.
-20–30 seconds: Satria watches them from a distance.
-30–40 seconds: Close-up on his thoughtful expression.
-40–50 seconds: Satria considers approaching them.
-50–60 seconds: He walks forward with a subtle, curious smile.`
+STORY CLIP — 8 SECONDS:
+Alya arrives alone at the school gate carrying her school bag. She walks through the gate into the schoolyard. Warm morning sunlight falls across the trees and school building. Her hair and uniform move gently in the breeze. She looks around calmly with slight curiosity. The camera smoothly follows her walking. Only Alya appears. Do not show Satria or Dimas.
+`,
+dimas:`Alya arrives alone at the school gate and walks into the schoolyard in warm morning light. Only Alya appears. Do not show Satria or Dimas.`,
+satria:`Alya arrives alone at the school gate and walks into the schoolyard in warm morning light. Only Alya appears. Do not show Satria or Dimas.`
 };
 
 function makePrompt(scene){
 return master+"\n\n"+timelines[scene]+"\n\nROMANCE AND CHARACTER CONTINUITY: In this opening episode, Alya quietly likes Satria. Satria is caring toward Alya but believes it is ordinary friendship; he does not yet have clear romantic feelings. Dimas begins approaching Alya sincerely. Do not portray Satria as jealous yet. His loneliness and jealousy develop later only after Alya accepts Dimas's introduction and interacts less often with Satria. Keep the romance gentle, gradual, and believable.
 
-DIALOGUE IN NATURAL INDONESIAN:\n"+$("dialogue").value;
+DIALOGUE: No spoken dialogue. Natural school ambience only.
 }
 
 function updatePrompt(){
