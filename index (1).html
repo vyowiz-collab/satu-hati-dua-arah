@@ -25,13 +25,13 @@ canvas{width:min(100%,360px);height:auto;aspect-ratio:9/16;background:#273b45;bo
 </style>  
 </head>  
 <body>  
-<header><h1>🎬 SATU HATI DUA ARAH</h1><p>Studio animasi vertikal • Facebook Reels • Instagram Reels • TikTok</p></header>  
+<header><h1>🎬 SATU HATI DUA ARAH</h1><p>Studio drama manusia realistis • Facebook Reels • Instagram Reels • TikTok</p></header>  
 <main>  
 <section class="panel">  
 <h2>1. Masukkan foto karakter</h2>  
 <label for="photo">Foto referensi Satria, Alya, dan Dimas</label>  
 <input id="photo" type="file" accept="image/*">  
-<p class="note">Gunakan foto bertiga yang sudah kamu kirim. Foto diproses di perangkat ini dan tidak diunggah ke server.</p>  
+<p class="note">Unggah foto referensi Satria, Alya, dan Dimas secara terpisah agar identitas setiap pemeran tidak tertukar. Foto diproses di perangkat ini dan tidak diunggah ke server.</p>  
 <label for="scene">Adegan</label>  
 <select id="scene">  
 <option value="0">Adegan 1 — Pagi di kelas</option>  
@@ -58,7 +58,7 @@ canvas{width:min(100%,360px);height:auto;aspect-ratio:9/16;background:#273b45;bo
 <button id="record">Rekam video 55 detik</button>  
 <button id="stop" class="secondary" disabled>Hentikan rekaman</button>  
 </div>  
-<p class="note">Ekspor menggunakan perekaman kanvas browser. Format yang tersedia bergantung pada browser; biasanya WebM, bukan MP4. Video ini adalah animasi foto dengan gerakan kamera, bukan animasi AI yang menggerakkan tubuh atau bibir karakter.</p>  
+<p class="note">Ekspor menggunakan perekaman kanvas browser. Format yang tersedia bergantung pada browser; biasanya WebM, bukan MP4. Video ini adalah pratinjau gerakan kamera pada foto; bukan animasi tubuh atau lip-sync AI, bukan animasi AI yang menggerakkan tubuh atau bibir karakter.</p>  
 <a id="download" hidden style="display:inline-block;margin-top:10px;color:#9de7ce" download="satu-hati-dua-arah-adegan.webm">Unduh video hasil rekaman</a>  
 </section>  
 </main>  
@@ -92,7 +92,7 @@ function draw(t=0){
  const words=caption.value.trim().split(/\s+/);let line='',lines=[],max=42;  
  for(const word of words){const test=line?line+' '+word:word;if(test.length>max){lines.push(line);line=word}else line=test}if(line)lines.push(line);  
  lines.slice(0,4).forEach((ln,n)=>ctx.fillText(ln,55,h-220+n*43));  
- ctx.fillStyle='#b7c9d3';ctx.font='20px system-ui';ctx.fillText('EPISODE 2  •  ADEGAN '+(i+1),42,h-35);  
+ ctx.fillStyle='#b7c9d3';ctx.font='20px system-ui';ctx.fillText('EPISODE 1  •  ADEGAN '+(i+1),42,h-35);  
  if(playing)raf=requestAnimationFrame(draw);  
 }  
 function stopPreview(){playing=false;cancelAnimationFrame(raf);draw()}  
